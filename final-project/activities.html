@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>Activities</title>
+</head> 
+<body>
+    <!--Title-->
+    <div id="title">
+        <h1>Planting Creative Roots</h1>
+    </div>
+
+    <!--Nav-->
+    <div id="nav">
+        <h2 class="subhead">Navigation</h2>
+	<hr class="hr2">
+        <ul class="navlinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="fundamentals.html">Fundamentals</a></li>
+            <li><a href="mediums.html">Mediums</a></li>
+            <li><a href="activities.html">Activities</a></li>
+            <li><a href="about.html">About Us</a></li>
+        </ul>
+    </div>
+
+    <!--Main Box-->
+    <div class="divmain">
+        <h1 class="h1big">Activities</h1>
+        <p>Test out your skills or just have some fun with a few curated activities!</p>
+	<br>
+ 	<hr class="hr2">
+	<br>
+	<a href="https://www.42ndstreet.org.uk/support/read/how-to-make-your-own-zine"><img class="leftimg" src="images/zineguide.png" alt="zine guide"></a>
+	<br>
+	<br>
+	<br>
+    <h2 class="h2big">Zine Making</h2>
+    <hr>
+        <p><a href="https://www.42ndstreet.org.uk/support/read/how-to-make-your-own-zine">Zines</a> are self-published, small-circulation works rooted in 19th- and early 20th-century independent printing, avant-garde "little magazines," and 1930s science fiction fandom. Over time, cheap duplication tools like mimeographs and photocopiers turned zines into a major medium for counterculture, art, and activism.</p>
+<p>We want to show how easy it truly is to make these little magazines, so we have included an activity below, with step-by-step instructions on how to make your own. All you need is a piece of paper, a pair of scissors, and the content you wish to add.</p>
+	<br>
+	<br>
+	<br>
+	<br>
+	<br>
+	<br>
+<a href="https://juliacameronlive.com/"><img class="rightimg" src="images/artists_way.jpg" alt="artist's way book"></a>
+ <h2 class="h2big"><i>The Artist's Way</i></h2>
+    <hr>
+	<p><a href="https://juliacameronlive.com/">The Artist's Way (1992) by Julia Cameron</a> is a “12-week creative recovery program designed to overcome self-doubt, perfectionism, and creative blocks. Framed around process and play rather than polished results, it treats creativity as a natural human state that can be restored through consistent habits.”</p>
+<p>We heavily recommend this text for any and all artists, in any step or phase of their artistic career. It is regularly available at most book stores, or online shops.</p>
+    <br>
+    <br>
+    <br>
+    <h2 class="h2big">Drawing Exercise</h2>
+    <hr>
+        <p>Each time you visit this page, there will be a randomized small drawing exercise. These exercises will have a time limit (60 seconds), but only in an effort to have you focus more on the activity of sketching, rather than harping on actual execution of said sketch. We hope that this is a page you can return to, not only to see a different randomized exercise, but also to hone your sketching abilities.</p>
+	<p>Research has shown that through various small creative exercises,  you cannot only unlock a more creative side of yourself, but you can also positively impact other aspects of your life. Creativity can be one of the most positive and important forms of self-expression, and may even help you see the world a little bit differently.</p>
+	<p>The randomized artworks are all retrieved from the <a href="https://api.artic.edu/docs/#images">Art Institute of Chicago's IIIF Image API</a>. Of course, you are welcome to simply view this artworks as inspiration, rather than following the exercise!</p>
+	
+	<h3 id="demo"></h3>
+	<button id="getArtwork" onclick="getArtwork()">Start Timer and Get Art!</button>
+	<br>
+	<br>
+	<div id="ranImage"></div>
+	<br>
+	<div id="imgTitle"></div>
+
+    </div>
+    <br>
+    <!--Bottom Box-->
+    <div class="divmain">
+        <h2 class="h2big">External Sources</h2>
+        <hr>
+        <ul class="links">
+            <li>
+                    <a href="https://juliacameronlive.com/">Julia Cameron's Website</a>
+            </li>
+            <li>
+                <a href="https://www.42ndstreet.org.uk/support/read/how-to-make-your-own-zine">How to Make Your Own Zine</a>
+        </li>
+        <li>
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8305859/">"Being Creative Makes You Happier""</a>
+    </li>
+        </ul>
+    </div>
+    <br>
+    
+    <!--Footer-->
+    <div id="footer">
+	<p class="foot">Background: Van Gogh, V. (1888) Field with Irises near Arles [Painting]. Van Gogh Museum.</p>
+        <p class="foot">Page constructed by Jackson Caffrey and Eli Hastings.</p>
+        <p class="foot">2026 &#169; Eli Hastings, Jackson Caffrey, Max Browning, Tarik Cristen</p>
+    </div>
+
+<script>
+
+let timer;
+
+async function getArtwork() {
+
+	var numRand = Math.floor(Math.random() * (100000 - 1 + 1)) + 1;
+
+	var url = `https://api.artic.edu/api/v1/artworks/${numRand}?fields=id,title,image_id`
+	var response = await fetch(url);
+	var jsonData = await response.json();
+	var base = jsonData.config.iiif_url;
+	var imgid = jsonData.data.image_id;
+	var title = jsonData.data.title;
+	document.getElementById('ranImage').innerHTML = `<img src="${base}/${imgid}/full/400,/0/default.jpg" alt="Random Image">`;
+
+	document.getElementById('imgTitle').innerHTML = `Artwork: ${title}`;
+	startTimer();
+}
+
+function startTimer() {
+  clearInterval(timer);
+  let count = 60;
+  myDisplayer(count);
+
+  timer = setInterval(function() {
+    count--;
+    myDisplayer(count);
+
+    if (count === 0) {
+      clearInterval(timer);
+      myDisplayer("Time's up!");
+    }
+  }, 1000);
+}
+
+function myDisplayer(text) {
+  let demo = document.getElementById("demo"); 
+  demo.innerHTML = text;
+}
+
+</script>
+
+</body> 
+</html>
