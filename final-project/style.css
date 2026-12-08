@@ -11,6 +11,10 @@ p {
     color: #263432;
 }
 
+button {
+  background-color: white;
+}
+
 .psmall {
     font-size: small;
 }
