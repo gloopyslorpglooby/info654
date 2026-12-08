@@ -17,6 +17,7 @@ p {
   margin: 4px 2px;
   color: white;
   cursor: pointer;
+  border-radius: 10px;
 }
 
 .psmall {
