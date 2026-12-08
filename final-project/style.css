@@ -13,6 +13,8 @@ p {
 
 button {
   background-color: teal;
+  padding: 15px 30px;
+  margin: 4px 2px;
 }
 
 .psmall {
